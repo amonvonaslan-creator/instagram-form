@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram büyütme ön görüşme formu</title>
+<meta name="claude:search" content="Sosyal medya danışmanlığı ve Instagram büyütme için danışan adaylarına yönelik ön görüşme formu. Aday hedef alanını, geçmiş denemelerini, kamera tecrübesini, takipçi yönetimini ve kendini tanıma sorularını çoğunlukla tıklayarak yanıtlar, sonunda cevaplarını tek tuşla kopyalayıp gönderir. Adım adım ilerleyen, ilerleme çubuklu tek sütun başvuru anketi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, samimi, kısa; bir sohbet gibi
+   IDEA: bir telefon ekranında story kaydırır gibi bölüm bölüm ilerleyen başvuru kartı
+   PICTURE: formun kendisi; üstte ilerleme halkası ve bölüm sekmeleri
+   COLOUR and TYPE: mercan #ff5a4e baskın, koyu mürekkep, açık kum zemin; Outfit başlık, Inter metin
+   LAYOUT: tek sakin sütun, 680px; seçenekler büyük dokunmatik çipler */
+:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#17110f);--card:light-dark(#ffffff,#221917);--ink:light-dark(#1d1412,#f6ece8);--mute:light-dark(#6f605b,#b9a8a2);--line:light-dark(#efdcd4,#3a2b27);--acc:#ff5a4e;--acc2:light-dark(#ffe3dc,#4a2520);--ok:light-dark(#1f7a55,#5fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(24px,4.5vw,32px)}
+.top{background:var(--acc);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(70px,9vw,96px)}
+.top .in,.wrap{max-width:680px;margin:0 auto}
+.top p{margin:12px 0 0;max-width:56ch;opacity:.95}
+.wrap{padding:0 max(4vw,12px) 60px;margin-top:-54px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 40px -24px rgba(80,20,10,.35)}
+.bar{display:flex;gap:6px;margin-bottom:22px}
+.bar button{flex:1;height:8px;border-radius:9px;border:0;background:var(--line);cursor:pointer;padding:0}
+.bar button.on{background:var(--acc)}
+.step-l{color:var(--mute);font-size:14px;margin:0 0 6px}
+.lead{color:var(--mute);margin:8px 0 22px}
+.q{margin:0 0 26px}
+.q>label,.q>.ql{display:block;font-weight:600;margin-bottom:10px}
+.q .h{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.req{color:var(--acc)}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale .chip{border-radius:14px;padding:8px 4px;text-align:center}
+.ends{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+.btn{min-height:48px;padding:12px 22px;border-radius:14px;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+.pri{background:var(--acc);color:#fff}.sec{background:var(--acc2);color:var(--ink)}
+.err{color:var(--acc);font-size:14px;min-height:20px;margin:4px 0 0}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;font:14px/1.5 ui-monospace,Menlo,monospace;max-height:340px;overflow:auto}
+.done{color:var(--ok);font-weight:600}
+.note{color:var(--mute);font-size:13px;text-align:center;margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.card section{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:600px){.nav .btn{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>Instagram'da büyümeye hazır mısın?</h1>
+<p>Görüşmeden önce seni biraz tanımak istiyorum. Soruların çoğu tek tıkla cevaplanıyor, yaklaşık 5 dakika sürer. Doğru ya da yanlış cevap yok, içinden geldiği gibi işaretle.</p>
+</div></header>
+<main class="wrap"><div class="card">
+<div class="bar" id="bar" aria-label="Bölümler"></div>
+<form id="f" novalidate></form>
+</div>
+<p class="note">Cevapların bu tarayıcıda taslak olarak tutulur, sayfayı kapatsan da kaybolmaz.</p>
+</main>
+<script>
+{
+const S=[
+ {t:"Seni tanıyalım",d:"İletişim için temel bilgiler.",q:[
+  {id:"ad",l:"Adın soyadın",k:"text",r:1},
+  {id:"ig",l:"Instagram kullanıcı adın",h:"Hesabın yoksa boş bırak.",k:"text",ph:"@kullaniciadi"},
+  {id:"tel",l:"Sana nasıl ulaşayım?",h:"Telefon / WhatsApp ya da e-posta",k:"text",r:1},
+  {id:"sehir",l:"Hangi şehirdesin?",k:"text"},
+  {id:"yas",l:"Yaş aralığın",k:"one",o:["18 altı","18-24","25-34","35-44","45+"]},
+  {id:"takipci",l:"Şu anki takipçi sayın",k:"one",o:["Hesabım yok","0-1.000","1.000-10.000","10.000-50.000","50.000+"]}]},
+ {t:"Hedefin",d:"Nereye gitmek istediğini bilelim.",q:[
+  {id:"alan",l:"Hangi alanda içerik üretmek istiyorsun?",h:"Birden fazla seçebilirsin.",k:"multi",r:1,o:["Güzellik / bakım","Moda / stil","Yemek","Spor / fitness","Sağlık / beslenme","Seyahat","Eğitim / bilgi","Teknoloji","Oyun","Anne-çocuk / aile","Mizah / eğlence","İş / girişimcilik","Finans / yatırım","Emlak","Sanat / müzik","Kendi işletmem","Diğer"]},
+  {id:"alan2",l:"Alanını bir cümleyle anlatır mısın?",h:"Örn: Çalışan annelere 15 dakikalık sağlıklı tarifler.",k:"area"},
+  {id:"amac",l:"Instagram'dan en çok ne istiyorsun?",k:"multi",o:["Marka iş birlikleri","Kendi ürün / hizmetimi satmak","İşletmeme müşteri","Kişisel marka / tanınırlık","Ek gelir","Hobi / keyif"]},
+  {id:"hedef",l:"6 ay sonra kaç takipçide olmak istersin?",k:"one",o:["1.000","10.000","50.000","100.000+","Sayı değil etkileşim önemli"]},
+  {id:"neden",l:"Neden şimdi başlamak istiyorsun?",k:"area"}]},
+ {t:"Daha önce denedin mi?",d:"Neyin işe yaradığını, neyin yaramadığını görelim.",q:[
+  {id:"deneme",l:"Daha önce düzenli içerik ürettin mi?",k:"one",r:1,o:["Hiç denemedim","Birkaç ay denedim, bıraktım","Hâlâ deniyorum","1 yıldan fazladır üretiyorum"]},
+  {id:"tikanma",l:"Seni en çok ne zorladı?",h:"Birden fazla seçebilirsin.",k:"multi",o:["Ne paylaşacağımı bilemedim","İzlenme gelmedi","Düzenli olamadım","Zamanım yetmedi","Çekim / kurgu zor geldi","Çevremin ne diyeceği","Kendimi beğenmedim","Henüz denemedim"]},
+  {id:"sıklık",l:"Şu an ne sıklıkla paylaşım yapıyorsun?",k:"one",o:["Hiç","Ayda birkaç","Haftada 1-2","Haftada 3-5","Her gün"]},
+  {id:"format",l:"Hangi formatları kullandın?",k:"multi",o:["Reels","Story","Fotoğraf","Carousel (kaydırmalı)","Canlı yayın","Hiçbiri"]},
+  {id:"iyi",l:"En çok izlenen / sevilen paylaşımın neydi?",h:"Link ya da kısa açıklama.",k:"area"}]},
+ {t:"Kamera karşısında",d:"İçeriğin tarzını buna göre planlayacağız.",q:[
+  {id:"rahat",l:"Kamera karşısında ne kadar rahatsın?",k:"scale",r:1,lo:"Hiç rahat değilim",hi:"Çok rahatım"},
+  {id:"tecrube",l:"Kamera tecrüben",k:"one",o:["Hiç yok","Sadece story","Reels çektim","Profesyonel çekim / sahne tecrübem var"]},
+  {id:"yuz",l:"Videolarda yüzünü göstermek ister misin?",k:"one",o:["Evet","Bazen","Hayır, sesli / ellerle anlatırım"]},
+  {id:"ekip",l:"Elinde neler var?",k:"multi",o:["Telefon","Yaka mikrofonu","Işık","Tripod","Kamera","Hiçbiri"]},
+  {id:"kurgu",l:"Video kurgusu yapabiliyor musun?",k:"one",o:["Hiç bilmiyorum","CapCut vb. ile biraz","Rahat kurgularım","Kurguyu başkası yapsın"]}]},
+ {t:"Takipçi yönetimi",d:"Topluluğunla nasıl bir ilişki kurduğunu anlayalım.",q:[
+  {id:"yorum",l:"Yorum ve mesajlara cevap veriyor musun?",k:"one",o:["Hepsine","Çoğuna","Arada bir","Pek vermiyorum"]},
+  {id:"olumsuz",l:"Olumsuz bir yorum gelince ne yaparsın?",k:"one",o:["Sakin cevap veririm","Görmezden gelirim","Silerim / engellerim","Moralim bozulur","Henüz karşılaşmadım"]},
+  {id:"kitle",l:"Takipçilerin kimler, biliyor musun?",k:"one",o:["Evet, yaş ve ilgi alanlarını biliyorum","Kabaca biliyorum","Hiç bakmadım"]},
+  {id:"istatistik",l:"Instagram istatistiklerine bakıyor musun?",k:"one",o:["Düzenli bakarım","Ara sıra","Hiç bakmadım"]},
+  {id:"etkilesim",l:"Takipçilerinle hangi yollarla iletişim kurarsın?",k:"multi",o:["Story anketi / soru","Canlı yayın","DM","Yorum","Kampanya / çekiliş","Henüz yok"]}]},
+ {t:"Kendini tanı",d:"Seni farklı kılan şeyi birlikte bulacağız.",q:[
+  {id:"uc",l:"Kendini 3 kelimeyle anlat",k:"text",ph:"Örn: enerjik, meraklı, dürüst"},
+  {id:"danis",l:"Arkadaşların sana en çok hangi konuda danışır?",k:"text"},
+  {id:"guclu",l:"Güçlü yönlerin",k:"multi",o:["Konuşmak / anlatmak","Mizah","Bilgi / uzmanlık","Estetik göz","Samimiyet","Disiplin","Yaratıcılık","Liderlik"]},
+  {id:"korku",l:"Seni en çok ne endişelendiriyor?",k:"multi",o:["Eleştirilmek","Tanıdıkların görmesi","Fikir bulamamak","Düzenli olamamak","Zaman","Teknik konular","Hiçbiri"]},
+  {id:"ornek",l:"Örnek aldığın 2-3 hesap",k:"text",ph:"@hesap1, @hesap2"},
+  {id:"saat",l:"Haftada Instagram'a ne kadar zaman ayırabilirsin?",k:"one",r:1,o:["2 saatten az","2-5 saat","5-10 saat","10 saatten fazla"]},
+  {id:"butce",l:"Reklam / ekipman için aylık bütçe ayırabilir misin?",k:"one",o:["Hayır","1.000 TL'ye kadar","1.000-5.000 TL","5.000 TL üstü","Henüz bilmiyorum"]},
+  {id:"ek",l:"Eklemek istediğin bir şey var mı?",k:"area"}]}
+];
+const KEY="ig-form-v1";
+const API="https://script.google.com/macros/s/AKfycbx_NM-i0Q0iUeGBB6EjFXEaa2URXVuXcWuJm-quBQBrtGOur0ZLeao-ss2OxSE7WQ9Yug/exec";
+let A={};try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let cur=0;const f=document.getElementById("f"),bar=document.getElementById("bar");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const lab=q=>`${esc(q.l)}${q.r?' <span class="req">*</span>':''}${q.h?`<span class="h">${esc(q.h)}</span>`:''}`;
+function field(q){
+ const v=A[q.id];
+ if(q.k=="text")return `<div class="q"><label for="${q.id}">${lab(q)}</label><input type="text" id="${q.id}" data-id="${q.id}" placeholder="${esc(q.ph||"")}" value="${esc(v||"")}"></div>`;
+ if(q.k=="area")return `<div class="q"><label for="${q.id}">${lab(q)}</label><textarea id="${q.id}" data-id="${q.id}">${esc(v||"")}</textarea></div>`;
+ const opts=q.k=="scale"?["1","2","3","4","5"]:q.o;
+ const on=o=>q.k=="multi"?(v||[]).includes(o):v==o;
+ return `<div class="q" role="group" aria-labelledby="l-${q.id}"><span class="ql" id="l-${q.id}">${lab(q)}</span><div class="${q.k=="scale"?"scale":"chips"}">${opts.map(o=>`<button type="button" class="chip" data-id="${q.id}" data-v="${esc(o)}" aria-pressed="${on(o)}">${esc(o)}</button>`).join("")}</div>${q.k=="scale"?`<div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div>`:""}</div>`;
+}
+const filled=v=>Array.isArray(v)?v.length>0:!!(v&&String(v).trim());
+function render(){
+ bar.innerHTML=S.map((s,i)=>`<button type="button" aria-label="${esc(s.t)}" class="${i<=cur?"on":""}" data-go="${i}"></button>`).join("")+`<button type="button" aria-label="Özet" class="${cur==S.length?"on":""}" data-go="${S.length}"></button>`;
+ if(cur==S.length)return summary();
+ const s=S[cur];
+ f.innerHTML=`<section><p class="step-l">Bölüm ${cur+1} / ${S.length}</p><h2>${esc(s.t)}</h2><p class="lead">${esc(s.d)}</p>${s.q.map(field).join("")}<p class="err" id="err" aria-live="polite"></p><div class="nav">${cur?'<button type="button" class="btn sec" data-nav="-1">Geri</button>':'<span></span>'}<button type="submit" class="btn pri">${cur==S.length-1?"Gönder":"Devam"}</button></div></section>`;
+}
+function text(){
+ return S.map(s=>`— ${s.t.toLocaleUpperCase("tr")} —\n`+s.q.filter(q=>filled(A[q.id])).map(q=>`${q.l}: ${Array.isArray(A[q.id])?A[q.id].join(", "):A[q.id]}`).join("\n")).join("\n\n");
+}
+let ad="";
+function summary(){
+ f.innerHTML=`<section><p class="step-l">Başvurun alındı</p><h2>Teşekkürler${ad?", "+esc(ad):""}!</h2><p class="lead">Cevapların bana ulaştı. İnceleyip en kısa sürede verdiğin iletişim bilgisinden sana döneceğim.</p></section>`;
+ bar.innerHTML="";
+}
+function send(btn){
+ const qs=S.flatMap(s=>s.q),val=q=>Array.isArray(A[q.id])?A[q.id].join(", "):(A[q.id]||"");
+ btn.disabled=true;btn.textContent="Gönderiliyor…";
+ // text/plain: tarayıcı ön kontrol (CORS preflight) istemez, Apps Script doPost doğrudan alır.
+ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({ad:A.ad||"",metin:text(),basliklar:qs.map(q=>q.l),degerler:qs.map(val)})})
+  .then(r=>r.json()).then(j=>{if(!j.ok)throw 0;
+   ad=(A.ad||"").split(" ")[0];A={};try{localStorage.removeItem(KEY)}catch(e){}cur=S.length;render();scrollTo({top:0,behavior:"smooth"})})
+  .catch(()=>{btn.disabled=false;btn.textContent="Gönder";document.getElementById("err").textContent="Gönderilemedi, internet bağlantını kontrol edip tekrar dene."});
+}
+f.addEventListener("click",e=>{
+ const c=e.target.closest(".chip");
+ if(c){const q=S[cur].q.find(x=>x.id==c.dataset.id),v=c.dataset.v;
+  if(q.k=="multi"){const a=A[q.id]||[];A[q.id]=a.includes(v)?a.filter(x=>x!=v):[...a,v];c.setAttribute("aria-pressed",A[q.id].includes(v))}
+  else{A[q.id]=A[q.id]==v?"":v;c.parentNode.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==A[q.id]))}
+  save();return}
+ const n=e.target.closest("[data-nav]");
+ if(n){cur=Math.max(0,cur+ +n.dataset.nav);render();scrollTo({top:0,behavior:"smooth"});return}
+ if(e.target.id=="copy"){
+  navigator.clipboard.writeText(text()).then(()=>{e.target.textContent="Kopyalandı ✓";document.getElementById("err").innerHTML='<span class="done">Şimdi bana DM ya da WhatsApp’tan yapıştırıp gönderebilirsin.</span>'})
+  .catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("out"));getSelection().removeAllRanges();getSelection().addRange(r);document.getElementById("err").textContent="Otomatik kopyalanamadı; metin seçildi, elle kopyalayabilirsin."});
+ }
+});
+f.addEventListener("input",e=>{const id=e.target.dataset.id;if(id){A[id]=e.target.value;save()}});
+f.addEventListener("submit",e=>{
+ e.preventDefault();
+ const miss=S[cur].q.filter(q=>q.r&&!filled(A[q.id]));
+ if(miss.length){document.getElementById("err").textContent="Lütfen şunu doldur: "+miss.map(q=>q.l).join(", ");return}
+ if(cur==S.length-1)return send(f.querySelector("[type=submit]"));
+ cur++;render();scrollTo({top:0,behavior:"smooth"});
+});
+bar.addEventListener("click",e=>{const g=e.target.dataset.go;if(g!==undefined&&+g<=cur&&cur<S.length){cur=+g;render()}});
+render();
+}
+</script>
+</body>
+</html>
